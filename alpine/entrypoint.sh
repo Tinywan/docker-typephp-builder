@@ -139,6 +139,9 @@ echo "[INFO] Compiling Linux Musl full-static binary with Clang (arch=$(uname -m
 "${tpc[@]}" "$project_file" --full-static --compiler=clang --no-progress
 
 normalized_output="$(dirname -- "$project_output")/$(basename -- "$project_output" | tr '-' '_')"
+# 根目录级输出（如 `output: hello`）经 dirname 归一化为 `./hello`，其中的 "."
+# 段会被 validate_relative_path 拒绝；去掉前导 ./ 后按裸文件名校验。
+normalized_output="${normalized_output#./}"
 if ! validate_relative_path "$normalized_output"; then
     echo '[ERROR] Normalized TypePHP output path is unsafe.' >&2
     exit 2

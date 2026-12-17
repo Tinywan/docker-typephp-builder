@@ -145,6 +145,9 @@ echo "[INFO] Compiling Linux glibc binary (arch=$(uname -m), job=${jobs})..."
 "${tpc[@]}" "$project_file" --no-progress
 
 normalized_output="$(dirname -- "$project_output")/$(basename -- "$project_output" | tr '-' '_')"
+# 根目录级输出（如 `output: hello`）经 dirname 归一化为 `./hello`，其中的 "."
+# 段会被 validate_relative_path 拒绝；去掉前导 ./ 后按裸文件名校验。
+normalized_output="${normalized_output#./}"
 if ! validate_relative_path "$normalized_output"; then
     echo '[ERROR] Normalized TypePHP output path is unsafe.' >&2
     exit 2
@@ -201,7 +204,10 @@ done
 
 # Ensure core runtime libraries libphpx and libphp exist
 for required_library in 'libphpx.so*' 'libphp.so*'; do
-    found_lib="$(find /opt /usr -name "$required_library" -type f 2>/dev/null | head -n 1 || true)"
+    # /usr/lib/libphp.so 是符号链接（-> libphp8.4.so），普通 find -type f 会跳过
+    # 链接本身导致误报缺失；ldd 收集阶段已用 cp -L 把解引用副本放入 stage_dir/lib，
+    # 因此优先在该目录查找，并以 -L（跟随链接）兜底扫描 /opt 与 /usr。
+    found_lib="$(find -L "$stage_dir/lib" /opt /usr -name "$required_library" -type f 2>/dev/null | head -n 1 || true)"
     if [[ -n "$found_lib" && -f "$found_lib" ]]; then
         libname="$(basename "$found_lib")"
         clean_libname="${libname%%.*}.so"
