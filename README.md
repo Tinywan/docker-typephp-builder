@@ -71,7 +71,7 @@ graph LR
 
 ### 2. PHP 版本与运行时对应关系
 
-- **TypePHP 编译器内核版本**：默认内置并升级至最新的 **`swoole/typephp:^0.9.5`**（编译器自身要求 `PHP >=8.4 <8.6`）。
+- **TypePHP 编译器内核版本**：默认内置并升级至最新的 **`swoole/typephp:^0.10.1`**（编译器自身要求 `PHP >=8.4 <8.6`）。
 - **Alpine 纯静态镜像**：内置 **PHP 8.5.0** 静态嵌入核心（`libphp.a`）与 Swoole PHPX，产出体积约 ~6MB 纯静态单文件。
 - **Ubuntu Glibc 镜像**：内置 **PHP 8.4** 嵌入式运行时（`libphp.so`）与全部常用扩展，产出开箱即用的便携动态目录。
 - **业务项目源码兼容**：完整支持编写自 PHP 8.1 / 8.2 / 8.3 / 8.4 的 Webman / Laravel / ThinkPHP 项目。
@@ -82,9 +82,8 @@ graph LR
 
 | 编译形态 | 浮动最新标签 (Floating Tag) | 固定版本标签 (Pinned Version Tag) | 说明 |
 | :--- | :--- | :--- | :--- |
-| **Alpine Musl 全静态单文件 (推荐)** | `tinywan/typephp-builder:alpine`<br>`tinywan/typephp-builder:static`<br>`tinywan/typephp-builder:latest` | `tinywan/typephp-builder:0.9.5-alpine`<br>`tinywan/typephp-builder:0.9.5` | 生成 ~6MB 纯静态单文件，无外部依赖 |
-| **Ubuntu Glibc 动态便携包** | `tinywan/typephp-builder:glibc` | `tinywan/typephp-builder:0.9.5-glibc` | 动态链接，内置扩展与 `dist/lib` 运行时 |
-| **历史插件兼容别名** | `tinywan/typephp-webman-builder:alpine` | `tinywan/typephp-webman-builder-static:0.9.5`<br>`tinywan/typephp-webman-builder:0.9.5` | 兼容旧版插件别名 |
+| **Alpine Musl 全静态单文件 (推荐)** | `tinywan/typephp-builder:alpine`<br>`tinywan/typephp-builder:static`<br>`tinywan/typephp-builder:latest` | `tinywan/typephp-builder:0.10.1-alpine`<br>`tinywan/typephp-builder:0.10.1` | 生成 ~6MB 纯静态单文件，无外部依赖 |
+| **Ubuntu Glibc 动态便携包** | `tinywan/typephp-builder:glibc` | `tinywan/typephp-builder:0.10.1-glibc` | 动态链接，内置扩展与 `dist/lib` 运行时 |
 
 ---
 
