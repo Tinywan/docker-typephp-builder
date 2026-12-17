@@ -65,8 +65,8 @@ RUN PHPX_DIR="/opt/typephp/vendor/swoole/phpx" \
     && cp -f "$PHPX_DIR/libphpx.so" "$PHPX_DIR/lib/" 2>/dev/null || true \
     && echo "$PHPX_DIR/lib" > /etc/ld.so.conf.d/typephp.conf \
     && echo "$PHPX_DIR" >> /etc/ld.so.conf.d/typephp.conf \
-    && ldconfig \
-    && echo "[OK] Precompiled libphpx.so created and registered to system ldconfig successfully"
+    && ldconfig 2>/dev/null || echo "[WARN] ldconfig failed (known QEMU arm64 emulation segfault); runtime uses RPATH/LD_LIBRARY_PATH instead" \
+    && echo "[OK] Precompiled libphpx.so created successfully"
 
 # 8. 配置 Entrypoint 脚本
 COPY entrypoint.sh /entrypoint.sh
